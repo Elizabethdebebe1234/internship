@@ -4,10 +4,9 @@ function Filter({ expenses, onFilter }) {
     const [selectedYear, setSelectedYear] = useState("All");
 
     function handleYearChange(e) {
-        const year = e.target.value;
-          
+        const year = e.target.value;   
         setSelectedYear(year);
-
+        
         const filteredExpenses = expenses.filter((item) => {
             const expenseYear = new Date(item.date).getFullYear();          
 

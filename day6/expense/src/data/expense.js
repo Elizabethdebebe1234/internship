@@ -1,4 +1,4 @@
-const expense = [
+const initialExpenses = [
     {
         id: 1,
         name: "Toilet Paper",
@@ -33,4 +33,4 @@ const expense = [
     }
 ]
 
-export default expense;
+export default initialExpenses;

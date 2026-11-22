@@ -1,6 +1,4 @@
-import React from "react";
-import {useState} from "react";
-import expense from "../data/expense"
+import  {useState} from "react";
 
 function Card({
   expenses,
@@ -19,8 +17,6 @@ function Card({
 
   function handleDelete(id) {
   const deleted = allExpenses.find((item) => item.id === id) ;
-
-  if (!deleted) return;
 
   setDeletedExpenses((prev) => [...prev, deleted]);
 
@@ -60,7 +56,7 @@ function handleUndo() {
   Undo
 </button>
       {searchedExpenses.map((expense) => {
-        
+          
         const dateObj = new Date(expense.date);
         const month = dateObj.toLocaleString("en-US", { month: "long" });
         const day = dateObj.toLocaleString("en-US", { day: "2-digit" });

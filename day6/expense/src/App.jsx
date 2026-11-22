@@ -2,7 +2,7 @@ import { useState } from "react";
 import Header from "./components/Header";
 import Filter from "./components/Filter";
 import Card from "./components/Card";
-import expense from "./data/expense";
+import initialExpenses from "./data/expense";
 
 function App() {
   const[search, setSearch]= useState("");
@@ -11,7 +11,7 @@ function App() {
 
     return savedExpenses
        ?JSON.parse(savedExpenses)
-      : expense;
+      : initialExpenses;
       
   });
 
@@ -21,7 +21,7 @@ function App() {
     setExpenses((prevExpenses) =>{
       const updatedExpenses = [...expenses,newExpense];
 
-      setExpenses(updatedExpenses);
+      
       setFilteredExpenses(updatedExpenses)
 
     localStorage.setItem(
@@ -38,12 +38,13 @@ function App() {
     <>
       <Header onSubmitExpense={handleAddExpense}
               onSearch={setSearch}
-              setSearch={setSearch} />
+               />
 
       <div className="expense-container">
       <Filter
         expenses={expenses}
         onFilter={setFilteredExpenses}
+        
       />
  
       <Card
@@ -51,7 +52,7 @@ function App() {
     setExpenses={setExpenses}
     search={search}
     allExpenses={expenses}
-    setFilteredExpenses={setFilteredExpenses}
+    setFilteredExpenses={setFilteredExpenses} 
   
 />
       </div>
