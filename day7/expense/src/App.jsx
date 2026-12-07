@@ -29,6 +29,7 @@ function App (){
       />
       <Card
       expense={filteredExpenses}
+      setExpenses={setExpenses}
       />
 
       <Filter

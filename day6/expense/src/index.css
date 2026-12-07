@@ -24,7 +24,7 @@ body {
   background-color: #b39ddb;
   color: black;
   width: 100%;
-  max-width: 500px; /* Adjust this number to your desired width */
+  max-width: 500px; 
   padding: 25px 30px;
   border-radius: 12px;
   margin-bottom: 20px;
@@ -32,9 +32,9 @@ body {
 .search-input{
   display: flex;
   justify-content: right;
-  width :130px;
-  margin-left: 305px;
-
+  width :150px;
+  margin-left: 320px;
+  
   
 }
 
@@ -89,6 +89,7 @@ button:hover {
 .Add-Expense button {
   background-color: rgb(74, 9, 75);
   color: white;
+  
 }
 
 .Cancel button {
@@ -96,6 +97,7 @@ button:hover {
   color: rgb(248, 244, 244);
 
 }
+
 
 
 
@@ -119,11 +121,11 @@ select {
 .Card {
   display: flex;
   flex-direction: column;
-  align-items: stretch; /* Ensures children stretch to full width */
+  align-items: stretch; 
   justify-content: center;
   gap: 12px;
   width: 100%;
-  max-width: 700px; /* Matches .header */
+  max-width: 700px; 
   padding: 10px;
 }
 
@@ -229,7 +231,7 @@ select {
 .expense-container {
   background-color: black;
   width: 100%;
-  max-width: 500px; /* Matches .header */
+  max-width: 500px; 
   padding: 15px;
   border-radius: 12px;
   position: relative;
@@ -240,8 +242,8 @@ select {
   justify-content: center;
   background-color: #b39ddb;
   width: 100%;
-  max-width: 500px; /* Matches .header */
-  padding: 20px;
+  max-width: 500px; 
+  padding: 30px;
   border-radius: 12px;
   margin-bottom: 20px;
 }
@@ -255,8 +257,8 @@ select {
   cursor: pointer;
   font-size: 16px;
   position: relative;
-  top: 7px;
-  left: -3px;
+  top: 15px;
+  left: 150px;
 }
 
 
@@ -264,6 +266,8 @@ select {
 .show-button:hover {
   background-color: #5e175f;
 }
+
+
 
 
 

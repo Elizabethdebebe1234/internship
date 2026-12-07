@@ -22,7 +22,7 @@ function Header ({expenses, onAddExpense}) {
             amount:parseFloat(amount),
             date: new Date (date),
 
-        }
+        }  
 
         onAddExpense((prevExpenses)=>{
             const updatedExpenses = [...prevExpenses,newExpense];

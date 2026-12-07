@@ -1,19 +1,8 @@
 import  {useState} from "react";
 
-function Card({
-  expenses,
-  allExpenses,
-  setExpenses,
-  setFilteredExpenses,
-  search
-})  {
+function Card({ expenses, allExpenses, setExpenses }) {
 
   const [deletedExpenses, setDeletedExpenses] = useState([]);
-
-  const searchedExpenses = expenses.filter((expense) =>
-  expense.name.toLowerCase().includes(search.toLowerCase())
-);       
-
 
   function handleDelete(id) {
   const deleted = allExpenses.find((item) => item.id === id) ;
@@ -25,7 +14,7 @@ function Card({
   );
 
   setExpenses(updatedExpenses);
-  setFilteredExpenses(updatedExpenses);
+
 
   localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
 }
@@ -37,12 +26,9 @@ function handleUndo() {
   const lastDeleted = deletedExpenses[deletedExpenses.length - 1];
 
   const updatedExpenses = [...allExpenses, lastDeleted];
-
   setExpenses(updatedExpenses);
-  setFilteredExpenses(updatedExpenses);
-
+  
   localStorage.setItem("expenses", JSON.stringify(updatedExpenses));
-
   setDeletedExpenses((prev) => prev.slice(0, -1));
 }
   
@@ -55,7 +41,7 @@ function handleUndo() {
 >
   Undo
 </button>
-      {searchedExpenses.map((expense) => {
+      {expenses.map((expense) => {
           
         const dateObj = new Date(expense.date);
         const month = dateObj.toLocaleString("en-US", { month: "long" });

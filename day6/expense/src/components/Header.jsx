@@ -1,17 +1,14 @@
 import {useState} from "react";
 
-function Header({onSubmitExpense, onSearch}) {
+function Header({onSubmitExpense, onSearch, search}) {
 
    const[title, setTitle] = useState("");
    const[amount, setAmount] = useState("");
    const[date, setDate] = useState("");
    const[showForm, setShowForm] = useState(false);
    
-
-
-   function handleSubmit (e){
-    e.preventDefault();
-        
+   function handleSubmit (){
+           
      if (!title.trim() || !amount.trim() || !date.trim()){
         alert("please fill all spaces");
     return;    
@@ -36,16 +33,31 @@ function Header({onSubmitExpense, onSearch}) {
       setTitle("");
       setAmount("");
       setDate("");
+      setShowForm(false);
    }
 
     return(
 
         <>
         {!showForm && (
+
             <div className="show-button-box">
+
+            <div>
+                <div className="search-input">
+                    <input type="text"
+                    placeholder="search expenses"
+                        value ={search}
+                        onChange={(e)=> onSearch(e.target.value)}
+                    />
+                </div>
+            
+            
+        
             <button className="show-button" 
             onClick={()=> setShowForm(true)}>
             Add Expense</button>
+            </div>
             </div>
 
             
@@ -57,13 +69,7 @@ function Header({onSubmitExpense, onSearch}) {
      <div className = "header">
             <div className = "form">
 
-                <div className="search-input">
-                    <input type="text"
-                    placeholder="search expenses"
-                        value ={onSearch.search}
-                        onChange={(e)=> onSearch(e.target.value)}
-                    />
-                </div>
+              
               
               <div className= "input-container">
                 

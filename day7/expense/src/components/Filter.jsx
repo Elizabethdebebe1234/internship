@@ -13,7 +13,7 @@ function Filter({expenses, onFilter}){
   
        onFilter(filteredExpenses) ;
           
-    }
+    }  
     return(
       <div>
         <h2>

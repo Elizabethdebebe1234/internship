@@ -6,6 +6,7 @@ import initialExpenses from "./data/expense";
 
 function App() {
   const[search, setSearch]= useState("");
+  const [selectedYear, setSelectedYear]= useState("All");
   const [expenses, setExpenses] = useState(() => {
     const savedExpenses = localStorage.getItem("expenses");
 
@@ -15,21 +16,34 @@ function App() {
       
   });
 
-  const [filteredExpenses, setFilteredExpenses] = useState(expenses);
+  let visibleExpenses = expenses;
+
+  if (selectedYear !=="All"){
+    visibleExpenses = visibleExpenses.filter(
+      (item) => new Date(item.date).getFullYear()=== Number(selectedYear)
+
+    );
+  }
+
+  if (search.trim() !== ""){
+    visibleExpenses = visibleExpenses.filter((item)=>
+    item.name.toLowerCase().includes(search.toLowerCase())
+  );
+  }
+
+
 
   function handleAddExpense(newExpense) {
-    setExpenses((prevExpenses) =>{
       const updatedExpenses = [...expenses,newExpense];
 
+      setExpenses(updatedExpenses);
       
-      setFilteredExpenses(updatedExpenses)
 
     localStorage.setItem(
       "expenses", 
       JSON.stringify(updatedExpenses)
     );
-    return updatedExpenses;
-  });
+  
     
   }
 
@@ -38,21 +52,20 @@ function App() {
     <>
       <Header onSubmitExpense={handleAddExpense}
               onSearch={setSearch}
+              search={search}
                />
 
       <div className="expense-container">
       <Filter
-        expenses={expenses}
-        onFilter={setFilteredExpenses}
+        selectedYear={selectedYear}
+          setSelectedYear={setSelectedYear}
         
       />
  
       <Card
-    expenses={filteredExpenses}
-    setExpenses={setExpenses}
-    search={search}
-    allExpenses={expenses}
-    setFilteredExpenses={setFilteredExpenses} 
+    expenses={visibleExpenses}
+          allExpenses={expenses}
+          setExpenses={setExpenses}
   
 />
       </div>
