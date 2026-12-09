@@ -25,10 +25,16 @@
       "date": "2021-05-12"
     },
     {
-      "id": "P-74JH720tY",
-      "name": "book ",
-      "amount": 90,
-      "date": "2026-12-29"
+      "id": "6iCwmotmzkM",
+      "name": "juice",
+      "amount": 89,
+      "date": "2026-12-16"
+    },
+    {
+      "id": "8bMyiKqUbo0",
+      "name": "ccvdv",
+      "amount": 434,
+      "date": "2026-12-09"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -4,14 +4,12 @@ import Expenses from "./components/Expenses";
 
 const API_URL = "http://localhost:3001/expenses";
 
-
 function App() {
   const [search, setSearch] = useState("");
   const [expenses, setExpenses] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  
   useEffect(() => {
     async function fetchExpenses() {
       setIsLoading(true);
@@ -19,6 +17,7 @@ function App() {
 
       try {
         const response = await fetch(API_URL);
+        await new Promise((resolve) => setTimeout(resolve, 1000));
 
         if (!response.ok) {
           throw new Error(`Failed to load expenses (Status: ${response.status})`);
@@ -56,10 +55,9 @@ function App() {
 
       const data = await response.json();
 
-      // Use a unique local ID fallback because JSONPlaceholder always returns id: 101
       const savedExpense = {
         ...newExpense,
-        id: data.id === 101 ? Date.now() : data.id,
+        id: data.id,
       };
 
       setExpenses((prevExpenses) => [...prevExpenses, savedExpense]);
@@ -68,7 +66,6 @@ function App() {
     }
   }
 
-  // 3. DELETE: Send a delete request to the endpoint
   async function handleDeleteExpense(id) {
     setError(null);
 

@@ -268,8 +268,19 @@ select {
 }
 
 .delete-button {
-  margin-left: 12px; /* Adds space between the price and the button */
-  flex-shrink: 0;    /* Prevents the button from shrinking on small screens */
+  margin-left: 12px; 
+  flex-shrink: 0;    
+}
+
+.error-text {
+  color: red;
+}
+
+.status-text {
+  color: green;
+  font-size: 16px;
+  text-align: center;
+  margin-top: 20px;
 }
 
 
