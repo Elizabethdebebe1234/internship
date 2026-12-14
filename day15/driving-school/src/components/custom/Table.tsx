@@ -14,6 +14,7 @@ interface BookingsTableProps {
   error: Error | null;
 }
 
+
 export function BookingsTable({
   bookings,
   isLoading,
