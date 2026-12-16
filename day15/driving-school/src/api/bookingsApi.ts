@@ -1,7 +1,5 @@
 import type { Booking, BookingSummary } from "@/types/bookingStatus";
 
-const STORAGE_KEY = "driving_school_bookings_v1";
-
 const SEED_BOOKINGS: Booking[] = [
   {
     id: "bk-101",
@@ -211,25 +209,19 @@ function delay(ms = 350): Promise<void> {
 }
 
 function readBookings(): Booking[] {
-  const raw = localStorage.getItem(STORAGE_KEY);
+  const raw = localStorage.getItem("driving_school_storage");
   if (!raw) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(SEED_BOOKINGS));
-    return SEED_BOOKINGS;
+    localStorage.setItem("driving_school_storage", JSON.stringify(SEED_BOOKINGS));
+    return SEED_BOOKINGS; 
   }
   return JSON.parse(raw) as Booking[];
 }
 
 
+
 export async function getBookings(): Promise<BookingSummary[]> {
   await delay(350);
-  const all = readBookings();
+  
+  return readBookings();
 
-  return all.map(({ id, studentName, instructorName, date, time, status }) => ({
-    id,
-    studentName,
-    instructorName,
-    date,
-    time,
-    status,
-  }));
 }

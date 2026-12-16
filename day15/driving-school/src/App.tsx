@@ -20,7 +20,10 @@ export default function App() {
         bookings={bookings}
         isLoading={isLoading}
         error={error}
+        
       />
+
+
     </div>
   );
 }

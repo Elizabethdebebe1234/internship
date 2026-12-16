@@ -13,8 +13,8 @@ export default function App() {
   });
 
   return (
-    <div className="p-8 max-w-5xl mx-auto space-y-6">
-      <h1 className="text-2xl font-bold">Driving-School Booking Dashboard</h1>
+    <div >
+      <h1 className="font-bold">Driving-School Booking Dashboard</h1>
 
       <BookingsTable
         bookings={bookings}

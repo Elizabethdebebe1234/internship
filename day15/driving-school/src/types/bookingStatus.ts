@@ -7,6 +7,7 @@ export interface BookingSummary {
   date: string;
   time: string;
   status: BookingStatus;
+ 
 }
 
 export interface Booking extends BookingSummary {
