@@ -216,21 +216,25 @@ function readingBookings(): BookingSummary[] {
 
 
 
-export async function getBookings( filters: BookingFilters = {} ): Promise<BookingSummary[]> {
+export async function getBookings(
+  filters: BookingFilters = {}
+): Promise<BookingSummary[]> {
   await new Promise((resolve) => setTimeout(resolve, 500));
-  
-  let bookings = readingBookings();
 
-  if (filters.search && filters.search.trim() !== "") {
-    bookings = bookings.filter((booking) =>
-      booking.studentName.toLowerCase().includes(filters.search!.toLowerCase())
-    );
-  }
-if (filters.status && filters.status !== "all") {
-    bookings = bookings.filter(
-      (booking) => booking.status.toLowerCase() === filters.status!.toLowerCase()
-    );
-  }
+  const bookings = readingBookings();
 
-  return bookings;
+  const filteredBookings = 
+   filters.status === "all"
+    ? bookings
+    : bookings.filter((booking) => booking.status === filters.status);
+
+  const searchedBookings =
+   filters.search.trim() === ""
+      ? filteredBookings
+      : filteredBookings.filter((booking) =>
+          booking.studentName
+            .toLowerCase().includes(filters.search.toLowerCase())
+        );
+
+  return searchedBookings;
 }

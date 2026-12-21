@@ -9,12 +9,9 @@ export interface BookingSummary {
     status: bookingStatus;
 }
 
-export interface Booking extends BookingSummary {
-    pickupLocation: string;
-    lessonNotes: string;
-}
 
 export interface BookingFilters {
-    search?: string;
-    status?: bookingStatus|"all";
+    search: string;
+    status: bookingStatus;
 }
+

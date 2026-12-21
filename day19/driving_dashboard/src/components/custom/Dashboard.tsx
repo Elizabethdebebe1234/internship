@@ -23,20 +23,19 @@ const statusItems = [
 
 export default function Dashboard() {
   const [search, setSearch] = useState("");
-  const [selectedStatus, setSelectedStatus] = useState<bookingStatus | "all">(
-    "all"
-  );
+  const [status, setStatus] = useState<bookingStatus | "all">("all");
 
   const {
     data: bookings = [],
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["bookings", { search, status: selectedStatus }],
-    queryFn: () => getBookings({ search, status: selectedStatus }),
+    queryKey: ["bookings",  search ,status ],
+    queryFn: () => getBookings({ search,  status }),
   });
 
   return (
+
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-4">
         <Input
@@ -47,13 +46,13 @@ export default function Dashboard() {
         />
 
         <Select
-          value={selectedStatus}
+          value={status}
           onValueChange={(value) =>
-            setSelectedStatus((value as bookingStatus | "all") ?? "all")
+            setStatus((value as bookingStatus | "all") ?? "all")
           }
         >
           <SelectTrigger className="w-[180px] bg-white">
-            <SelectValue placeholder="Filter status" />
+            <SelectValue placeholder="" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -67,7 +66,7 @@ export default function Dashboard() {
           </SelectContent>
         </Select>
       </div>
-
+  
       <BookingsTable
         bookings={bookings}
         isLoading={isLoading}
