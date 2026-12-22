@@ -246,6 +246,6 @@ export async function getBookingById(id: string): Promise<Booking> {
 
   const bookings= readingBookings();
   const foundBooking = bookings.find((item)=> item.id === id );
-  return foundBooking as Booking;
+  return foundBooking as Booking; 
 
 }

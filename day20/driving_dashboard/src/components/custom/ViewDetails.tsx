@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/sheet";
 
 interface BookingDetailsSheetProps {
-  bookingId: string | null;
+  selectedId: string | null;
   onClose: () => void;
 }
 
 export function BookingDetailsSheet({
-  bookingId,
+  selectedId,
   onClose,
 }: BookingDetailsSheetProps) {
   const {
@@ -25,14 +25,14 @@ export function BookingDetailsSheet({
     isLoading,
     error,
   } = useQuery({
-    queryKey: ["booking", bookingId],
-    queryFn: () => getBookingById(bookingId!),
-    enabled: Boolean(bookingId),
+    queryKey: ["booking", selectedId],
+    queryFn: () => getBookingById(selectedId!),
+    enabled: Boolean(selectedId),
   });
 
   return (
     <Sheet
-      open={Boolean(bookingId)}
+      open={Boolean(selectedId)}
       onOpenChange={(isOpen) => !isOpen && onClose()}
     >
       <SheetContent side="right">
@@ -43,7 +43,9 @@ export function BookingDetailsSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="grid flex-1 auto-rows-min gap-5 px-4 py-4">
+        
+
+        <div className="grid flex-1 auto-rows-min gap-5 overflow-y-auto px-4 py-4">
           {isLoading && (
             <p className="text-sm text-muted-foreground">Loading details...</p>
           )}

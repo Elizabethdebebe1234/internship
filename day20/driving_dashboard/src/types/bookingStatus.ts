@@ -1,3 +1,6 @@
+
+
+
 export type bookingStatus = "confirmed" | "completed" | "cancelled";
 
 export interface BookingSummary {
@@ -7,6 +10,7 @@ export interface BookingSummary {
     date: string;
     time: string;
     status: bookingStatus;
+    
 }
 
 export interface BookingFilters {

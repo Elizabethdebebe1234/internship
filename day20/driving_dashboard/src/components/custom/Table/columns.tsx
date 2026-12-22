@@ -9,6 +9,8 @@ export const columns = columnHelper.columns([
   columnHelper.accessor("studentName", {
     header: "Student",
   }),
+    
+
   columnHelper.accessor("instructorName", {
     header: "Instructor",
   }),

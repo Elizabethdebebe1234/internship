@@ -5,6 +5,7 @@ import type { bookingStatus } from "@/types/bookingStatus";
 import BookingsTable from "./Table/data-table";
 import { Input } from "@/components/ui/input";
 import { BookingDetailsSheet } from "@/components/custom/ViewDetails";
+
 import {
   Select,
   SelectContent,
@@ -78,9 +79,10 @@ export default function Dashboard() {
       />
 
       <BookingDetailsSheet
-  bookingId={selectedId}
+  selectedId={selectedId}
   onClose={() => setSelectedId(null)}
 />
+
     </div>
   );
 }
