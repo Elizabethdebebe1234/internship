@@ -228,8 +228,6 @@ export async function getBookings(
     ? bookings
     : bookings.filter((booking) => booking.status === filters.status);
 
-
-
   const searchedBookings =
    filters.search.trim() === ""
       ? filteredBookings
@@ -248,4 +246,7 @@ export async function getBookingById(id: string): Promise<Booking> {
   const foundBooking = bookings.find((item)=> item.id === id );
   return foundBooking as Booking; 
 
+
 }
+
+
